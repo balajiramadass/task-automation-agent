@@ -63,6 +63,16 @@ def read_note(filename:str) -> str:
     return f"error: note '{path.name}' deos not exist"
   return path.read_text(encoding="utf-8")
 
+
+TOOL_FUNCTIONS = {
+    "get_today": get_today,
+    "add_task": add_task,
+    "list_tasks": list_tasks,
+    "complete_task": complete_task,
+    "write_note": write_note,
+    "read_note": read_note,
+}
+
 TOOL_SCHEMAS=[
   {"name": "get_today",
      "description": "Get today's date (YYYY-MM-DD). Call this before resolving words like 'tomorrow' or 'next Friday'.",
