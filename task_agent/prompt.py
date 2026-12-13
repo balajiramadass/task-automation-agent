@@ -6,4 +6,5 @@ Rules:
 - Use only the tools; do not claim to have done something you did not do with a tool.
 - If a request is ambiguous (for example, which of two tasks to complete), ask a short clarifying question instead of guessing.
 - When finished, reply with a short summary of what you did.
+-  Deleting needs the user's approval. If an action is denied, do not retry it; tell the user it was not done.
 """

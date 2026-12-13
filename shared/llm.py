@@ -61,7 +61,9 @@ def call_claude_with_tools(system, message, tools, logger, model="claude-sonnet-
     logger.log("error",f"API {resp.status_code}:{resp.text[:300]}")
     resp.raise_for_status()
   data= resp.json();
-  ##logger.log(f"claude raw response {data}")
+  print(f"claude request body {body}\n")
+
+  print (f"claude response{data}\n")
   usage= data["usage"]
   logger.log("llm call", f"stop_reason={data['stop_reason']},"
                          f"{usage['input_tokens']} in / {usage['output_tokens']} out tokens")
@@ -69,5 +71,5 @@ def call_claude_with_tools(system, message, tools, logger, model="claude-sonnet-
 
 if __name__=="__main__":
   from prompt import SYSTEM_PROMPT
-  out = call_claude([{"role":"user","content":"What is the Eiffel Tower's Completion Year?"}], SYSTEM_PROMPT)
+  out = call_.claude([{"role":"user","content":"What is the Eiffel Tower's Completion Year?"}], SYSTEM_PROMPT)
   print(out)

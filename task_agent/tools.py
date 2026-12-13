@@ -63,6 +63,14 @@ def read_note(filename:str) -> str:
     return f"error: note '{path.name}' deos not exist"
   return path.read_text(encoding="utf-8")
 
+def delete_task(task_id:int)->str:
+  tasks=_load_tasks()
+  remaining=[t for t in tasks if t["id"]!= task_id]
+  if len(remaining) == len(tasks):
+    return f"Error: no task with id {task_id}"
+  _save_tasks(remaining)
+  return f"Deleted task {task_id}"
+
 
 TOOL_FUNCTIONS = {
     "get_today": get_today,
@@ -71,6 +79,7 @@ TOOL_FUNCTIONS = {
     "complete_task": complete_task,
     "write_note": write_note,
     "read_note": read_note,
+    "delete_task": delete_task
 }
 
 TOOL_SCHEMAS=[
@@ -101,8 +110,15 @@ TOOL_SCHEMAS=[
      "description": "Read a saved note by filename.",
      "input_schema": {"type": "object", "properties": {
          "filename": {"type": "string"}}, "required": ["filename"]}},
+    {"name": "delete_task",
+      "description": "Permanently delete a task by numeric id. Requires user approval.",
+     "input_schema": {"type": "object", "properties": {
+         "task_id": {"type": "integer"}}, "required": ["task_id"]}
+    }
 ]
 
+
+RISKY_TOOLS={"delete_task"}
 
 
 
